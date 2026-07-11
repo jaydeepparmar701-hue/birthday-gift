@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Wifeyy! ❤️</title>
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ffb3c1;
+            --bg-color: #fff0f3;
+            --text-color: #590d22;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Mobile-First Container */
+        .card-container {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.15);
+            width: 100%;
+            max-width: 360px;
+            position: relative;
+            z-index: 10;
+            transform: scale(0.95);
+            opacity: 0;
+            animation: fadeIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .wishes-title {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .nickname {
+            font-size: 1.4rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff4d6d, #c9184a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        /* Interactive Floating Hearts background */
+        .heart {
+            position: absolute;
+            color: var(--secondary-color);
+            opacity: 0.6;
+            animation: floatUp 4s linear infinite;
+            font-size: 20px;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Gift Button & Message Area */
+        .btn-celebrate {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .btn-celebrate:active {
+            transform: scale(0.95);
+            background-color: #c9184a;
+        }
+
+        .love-letter {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--secondary-color);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            display: none;
+            color: #800f2f;
+            animation: slideDown 0.5s ease out forwards;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cake-emoji {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+    <!-- Confetti Library -->
+    <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+
+    <div class="card-container">
+        <span class="cake-emoji">🎂</span>
+        <h1 class="wishes-title">Happy Birthday</h1>
+        <div class="nickname">To My Beautiful Wifeyy ❤️</div>
+        
+        <p>Today is all about celebrating the most amazing woman in my life. Thank you for filling my days with so much love and laughter.</p>
+        
+        <button class="btn-celebrate" onclick="celebrateNow()">Tap for a Surprise! ✨</button>
+        
+        <div class="love-letter" id="secretLetter">
+            To the love of my life, may this year bring you as much joy as you give me every single day. I love you to the moon and back! 🥂✨
+        </div>
+    </div>
+
+    <script>
+        // Trigger confetti instantly on mobile page load
+        window.addEventListener('DOMContentLoaded', () => {
+            durationConfetti();
+            createHeartsBackground();
+        });
+
+        // Main action button functionality
+        function celebrateNow() {
+            // Burst confetti
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+
+            // Reveal secret heartfelt text
+            const letter = document.getElementById('secretLetter');
+            letter.style.display = 'block';
+        }
+
+        // Side-burst confetti animation loop
+        function durationConfetti() {
+            var end = Date.now() + (2 * 1000); // lasts for 2 seconds
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // Ambient romantic hearts background
+        function createHeartsBackground() {
+            const heartSymbols = ['❤️', '💖', '💝', '✨'];
+            for (let i = 0; i < 15; i++) {
+                let heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 4 + 's';
+                heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+                document.body.appendChild(heart);
+            }
+        }
+    </script>
+</body>
+</html>
